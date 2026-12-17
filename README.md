@@ -14,7 +14,7 @@ Publish the root of the main branch using the existing GitHub Pages workflow. Ke
 
 ## Contact
 
-ali@webfix.expert
+lethinkpad7@gmail.com
 
 ## Previously listed project references
 - Fry Cuisine: https://frycuisine.com/
