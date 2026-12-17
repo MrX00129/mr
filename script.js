@@ -40,12 +40,35 @@ document.getElementById("role-options").addEventListener("click",e=>{const b=e.t
 const categories=["All","Web & Business","Mobile Apps","AI & Automation","Content & Education"];
 const filters=document.getElementById("filters");
 function renderProjects(category){filters.innerHTML=categories.map(c=>'<button type="button" class="pill" data-category="'+c+'" aria-pressed="'+(c===category)+'">'+c+'</button>').join("");const items=projects.filter(p=>category==="All"||p.c===category);document.getElementById("projects").innerHTML=items.map(p=>'<article class="project-card"><div class="project-art" data-color="'+p.col+'"><span class="project-symbol">'+p.s+'</span><span class="project-cat">'+p.c+'</span></div><div class="project-body"><span class="stage '+(p.t==="Live"?"":"neutral")+'">'+p.t+'</span><h3>'+p.n+'</h3><p>'+p.d+'</p>'+tagList(p.tags)+(p.u?'<div class="project-links"><a href="'+p.u+'" target="_blank" rel="noopener">Visit website ↗</a></div>':'')+'</div></article>').join("");}
-renderProjects("All");filters.addEventListener("click",e=>{const b=e.target.closest("button[data-category]");if(b){renderProjects(b.dataset.category);[...filters.children].find(x=>x.dataset.category===b.dataset.category)?.focus();}});
+renderProjects("All");filters.addEventListener("click",e=>{const b=e.target.closest("button[data-category]");if(b){renderProjects(b.dataset.category);enhanceCards();[...filters.children].find(x=>x.dataset.category===b.dataset.category)?.focus();}});
 document.getElementById("skills").innerHTML=skills.map(s=>'<article class="skill-card"><div class="skill-title"><span class="module-icon '+(s[5]==="blue"?"violet":s[5])+'">'+s[0]+'</span><h3>'+s[1]+'</h3></div><span class="level">'+s[2]+'</span><p>'+s[3]+'</p>'+tagList(s[4])+'</article>').join("");
 const theme=document.getElementById("theme"),root=document.documentElement;
-function setTheme(mode){root.dataset.theme=mode;theme.textContent=mode==="dark"?"☀":"☾";theme.setAttribute("aria-label",mode==="dark"?"Switch to light mode":"Switch to dark mode");}
-try{setTheme(localStorage.getItem("ali-theme")==="light"?"light":"dark")}catch(e){setTheme("dark")}
-theme.addEventListener("click",()=>{const mode=root.dataset.theme==="dark"?"light":"dark";setTheme(mode);try{localStorage.setItem("ali-theme",mode)}catch(e){}});
+function setTheme(mode){root.dataset.theme=mode;theme.textContent=mode==="white"?"☀":"◐";theme.setAttribute("aria-label",mode==="white"?"Switch to warm white theme":"Switch to pure white theme");}
+try{setTheme(localStorage.getItem("ali-orange-theme")==="warm"?"warm":"white")}catch(e){setTheme("white")}
+theme.addEventListener("click",()=>{const mode=root.dataset.theme==="white"?"warm":"white";setTheme(mode);try{localStorage.setItem("ali-orange-theme",mode)}catch(e){}});
 const menu=document.getElementById("menu"),nav=document.getElementById("nav");function closeMenu(){nav.classList.remove("open");menu.setAttribute("aria-expanded","false");menu.setAttribute("aria-label","Open navigation");}
 menu.addEventListener("click",()=>{const open=nav.classList.toggle("open");menu.setAttribute("aria-expanded",String(open));menu.setAttribute("aria-label",open?"Close navigation":"Open navigation");});
 nav.querySelectorAll("a").forEach(a=>a.addEventListener("click",closeMenu));document.addEventListener("keydown",e=>{if(e.key==="Escape")closeMenu()});document.getElementById("year").textContent=new Date().getFullYear();
+
+// Decorative effects never prevent access to the page; honor reduced motion.
+const motion=document.getElementById("motion"),reduce=window.matchMedia("(prefers-reduced-motion: reduce)");
+function setMotion(paused){root.classList.toggle("motion-paused",paused);motion.setAttribute("aria-pressed",String(paused));motion.textContent=paused?"Resume effects":"Pause effects";}
+setMotion(reduce.matches);motion.addEventListener("click",()=>setMotion(!root.classList.contains("motion-paused")));
+reduce.addEventListener?.("change",e=>setMotion(e.matches));
+let reveal;
+if("IntersectionObserver" in window && !reduce.matches){
+ reveal=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add("in-view");reveal.unobserve(entry.target)}}),{threshold:0.12,rootMargin:"0px 0px -20px 0px"});
+ document.querySelectorAll(".section-head,.about-grid,.timeline article,.education,.feature-grid .panel,.contact-panel").forEach(el=>{el.classList.add("reveal");reveal.observe(el)});
+}
+function enhanceCards(){
+ document.querySelectorAll(".project-card,.skill-card").forEach((el,i)=>{
+  if(el.dataset.enhanced)return;
+  el.dataset.enhanced="true";el.style.setProperty("--card-delay",Math.min(i%3,2)*65+"ms");
+  if(reveal){el.classList.add("reveal");reveal.observe(el)}
+  el.addEventListener("pointermove",e=>{if(e.pointerType!=="mouse")return;const r=el.getBoundingClientRect();el.style.setProperty("--mx",e.clientX-r.left+"px");el.style.setProperty("--my",e.clientY-r.top+"px")});
+ });
+}
+enhanceCards();
+const heroVisual=document.querySelector(".orange-stage");
+heroVisual.addEventListener("pointermove",e=>{if(e.pointerType!=="mouse"||reduce.matches||root.classList.contains("motion-paused"))return;const r=heroVisual.getBoundingClientRect();heroVisual.style.setProperty("--px",((e.clientX-r.left)/r.width-.5)*12+"px");heroVisual.style.setProperty("--py",((e.clientY-r.top)/r.height-.5)*12+"px")});
+heroVisual.addEventListener("pointerleave",()=>{heroVisual.style.setProperty("--px","0px");heroVisual.style.setProperty("--py","0px")});
