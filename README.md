@@ -1,15 +1,22 @@
-# Mister Ali — Actual Work Portfolio
+# Mister Ali — Developer Portfolio
 
-A client-facing developer portfolio focused on Mister Ali's real development capabilities: WordPress, WooCommerce, custom web development, APIs, AI/automation, Linux/VPS/cloud, maintenance and product development.
+Live website: https://mrx00129.github.io/mr/
 
-## Upload to GitHub Pages
-Upload `index.html` and `style.css` directly to the repository root. `README.md` is optional.
+A responsive single-page portfolio covering practical development experience, AI evaluation, education, creative work, technical knowledge and selected products. Project stages are explicitly labelled. The public résumé contains professional contact details.
 
-## Customize
-Replace `YOUR_EMAIL@example.com` with the real contact email. GitHub and LinkedIn links can also be changed in `index.html`.
+## Run locally
 
+Serve the repository root using `python3 -m http.server 8000` and open http://localhost:8000. No build process is required.
 
-## Live projects
+## Deployment
+
+Publish the root of the main branch using the existing GitHub Pages workflow. Keep the existing Pages workflow intact. Files: index.html, style.css, script.js, favicon.svg, robots.txt, sitemap.xml, and Mister_Ali_3D_Resume.pdf.
+
+## Contact
+
+ali@webfix.expert
+
+## Previously listed project references
 - Fry Cuisine: https://frycuisine.com/
 - iDigitalpreneur: https://idigitalpreneur.com/
 - LinkedIn: https://www.linkedin.com/in/mr-ali7/

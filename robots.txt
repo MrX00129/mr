@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://mrx00129.github.io/mr/sitemap.xml
