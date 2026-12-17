@@ -15,7 +15,6 @@ const projects=[
 {n:"HyperFrames",s:"HF",c:"AI & Automation",t:"Experiment",d:"Local video workflow experiments using FFmpeg and text-to-speech for Bengali and Hindi content.",tags:["Python","FFmpeg","TTS"],col:"green"},
 {n:"GK Arena",s:"GK",c:"Mobile Apps",t:"Project concept",d:"Gamified learning platform concept for quizzes, rankings and engaging educational experiences.",tags:["Gamification","Flutter"],col:"blue"},
 {n:"Knowledgic",s:"K",c:"Web & Business",t:"Previous project",d:"Digital publishing and business platform previously listed in my portfolio.",tags:["WordPress","Digital publishing"],col:"orange"},
-{n:"Dishari",s:"D",c:"Web & Business",t:"Previous project",d:"Bengali education and career information website project.",tags:["Education","Publishing"],col:"green"},
 {n:"Remote Work All",s:"RW",c:"Content & Education",t:"Blog project",d:"Blog covering remote work, online earning, career skills and AI tools.",tags:["Blog","Career","SEO"],u:"https://remoteworkall.blogspot.com/",col:"blue"},
 {n:"AI Learnings",s:"AL",c:"Content & Education",t:"Creator project",d:"Technology explainers and short-form educational content, with AI-assisted production experiments.",tags:["Technology","Video","AI"],col:"violet"},
 {n:"Jagaran",s:"J",c:"Content & Education",t:"Creator project",d:"Bengali-language learning, business and awareness content.",tags:["Bengali","Education","Video"],col:"orange"}
